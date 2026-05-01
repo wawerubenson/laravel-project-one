@@ -37,11 +37,7 @@ class ChirpController extends Controller
             'message' => 'required|string|max:255',
         ]);
 
-        auth()->user()->create($validated);
-
-        Chirp::create([
-            'message' => $validated['message'],
-        ]);
+        $request->user()->chirps()->create($validated);
 
         return redirect('/')->with('success', 'Chirp created successfully!');
     }
